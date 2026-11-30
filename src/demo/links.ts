@@ -10,6 +10,11 @@ function safeUrl(value: unknown): string | undefined {
 
 const configuredStorybook = safeUrl(import.meta.env.VITE_STORYBOOK_URL)
 
-/** In dev, fall back to the local Storybook. In production, only show a link if one is configured. */
-export const storybookUrl = configuredStorybook ?? (import.meta.env.DEV ? 'http://localhost:6006' : undefined)
+/**
+ * Dev: local Storybook. Production: the Storybook bundled into the same site (`npm run build:site`).
+ * VITE_STORYBOOK_URL overrides both.
+ */
+export const storybookUrl =
+  configuredStorybook ?? (import.meta.env.DEV ? 'http://localhost:6006' : `${import.meta.env.BASE_URL}storybook/`)
+
 export const githubUrl = safeUrl(import.meta.env.VITE_GITHUB_URL)

@@ -15,9 +15,8 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=high
       - run: npm test
-      - run: npm run build
+      - run: npm run build:site
       - run: npm run build:lib
-      - run: npm run build-storybook
   e2e:
     runs-on: ubuntu-latest
     steps:

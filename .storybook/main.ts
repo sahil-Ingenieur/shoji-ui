@@ -4,6 +4,7 @@ const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   framework: { name: '@storybook/react-vite', options: {} },
-  viteFinal: (viteConfig) => ({ ...viteConfig, base: process.env.STORYBOOK_BASE ?? '/' }),
+  // Relative asset paths keep the build working under any subfolder, such as /<repo>/storybook/.
+  viteFinal: (viteConfig) => ({ ...viteConfig, base: './' }),
 }
 export default config

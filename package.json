@@ -4,14 +4,9 @@
     "name": "Ingenieur",
     "url": "https://github.com/sahil-Ingenieur"
   },
-  "homepage": "https://github.com/sahil-Ingenieur/shoji#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/sahil-Ingenieur/shoji.git"
-  },
-  "bugs": {
-    "url": "https://github.com/sahil-Ingenieur/shoji/issues"
-  },
+  "homepage": "https://github.com/sahil-Ingenieur/shoji-ui#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/sahil-Ingenieur/shoji-ui.git" },
+  "bugs": { "url": "https://github.com/sahil-Ingenieur/shoji-ui/issues" },
   "keywords": [
     "design-system",
     "react",
@@ -71,7 +66,9 @@
     "test:e2e": "playwright test",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "tokens": "node scripts/build-tokens.mjs"
+    "tokens": "node scripts/build-tokens.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "preview:site": "node scripts/preview-site.mjs"
   },
   "peerDependencies": {
     "@carbon/react": ">=1.70.0",

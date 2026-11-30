@@ -1,4 +1,4 @@
-name: Deploy Storybook
+name: Deploy site
 on:
   push:
     branches: [main]
@@ -22,11 +22,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build-storybook
+      - run: npm run build:site
         env:
-          STORYBOOK_BASE: /${{ github.event.repository.name }}/
+          SITE_BASE: /${{ github.event.repository.name }}/
+          VITE_GITHUB_URL: https://github.com/${{ github.repository }}
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: storybook-static
+          path: dist-demo
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Check the deployed Storybook answers
+        run: |
+          curl --fail --silent --show-error --location --retry 6 --retry-delay 10 --retry-all-errors \
+            "${{ steps.deployment.outputs.page_url }}storybook/iframe.html" --output /dev/null
