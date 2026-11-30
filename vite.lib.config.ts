@@ -13,6 +13,7 @@ export default defineConfig({
     cssCodeSplit: false,
     lib: {
       formats: ['es'],
+      cssFileName: 'style',
       entry: {
         index: r('src/index.ts'),
         tokens: r('src/tokens/index.ts'),
