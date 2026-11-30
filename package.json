@@ -1,0 +1,93 @@
+{
+  "name": "@ingenieur/shoji-ui",
+  "author": { "name": "Ingenieur", "url": "https://github.com/sahil-Ingenieur" },
+  "homepage": "https://github.com/sahil-Ingenieur/shoji#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/sahil-Ingenieur/shoji.git" },
+  "bugs": { "url": "https://github.com/sahil-Ingenieur/shoji/issues" },
+  "keywords": ["design-system", "react", "carbon", "forms", "zod", "react-hook-form", "typescript", "storybook"],
+  "publishConfig": { "access": "public" },
+  "version": "0.1.0",
+  "description": "Shoji: a quiet, Japanese-inspired design system on Carbon, with schema-driven forms, shells and templates.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens/index.d.ts",
+      "import": "./dist/tokens.js"
+    },
+    "./forms": {
+      "types": "./dist/forms/index.d.ts",
+      "import": "./dist/forms.js"
+    },
+    "./shells": {
+      "types": "./dist/shells/index.d.ts",
+      "import": "./dist/shells.js"
+    },
+    "./templates": {
+      "types": "./dist/templates/index.d.ts",
+      "import": "./dist/templates.js"
+    },
+    "./styles.css": "./dist/style.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "tokens": "node scripts/build-tokens.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "@carbon/react": ">=1.70.0",
+    "@carbon/styles": ">=1.70.0"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^3.9.0",
+    "classnames": "^2.5.1",
+    "react-hook-form": "^7.52.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@carbon/react": "^1.70.0",
+    "@carbon/styles": "^1.70.0",
+    "@fontsource/noto-sans-jp": "^5.0.0",
+    "@fontsource/noto-serif-jp": "^5.0.0",
+    "@playwright/test": "^1.46.0",
+    "@storybook/addon-a11y": "^8.2.0",
+    "@storybook/addon-essentials": "^8.2.0",
+    "@storybook/react": "^8.2.0",
+    "@storybook/react-vite": "^8.2.0",
+    "@testing-library/jest-dom": "^6.4.8",
+    "@testing-library/react": "^16.0.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "jsdom": "^24.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "storybook": "^8.2.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0",
+    "vitest": "^2.0.5",
+     "@axe-core/playwright": "^4.10.0"
+  }
+}

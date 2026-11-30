@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/blocks'
+
+<Meta title="Introduction" />
+
+# Shoji UI
+
+Describe the form. Ship the page.
+
+Shoji is a quiet design system that turns a schema into a validated form, and a form into a themed page. Use the toolbar above to switch between the washi (light) and sumi (dark) themes.
+
+## Where to start
+
+- **Forms / SchemaForm** shows the config API and the JSX API on one engine.
+- **Shells / AppShell** is the page frame: header, navigation, footer.
+- **Templates** are complete pages: sign in, sign up, settings, dashboard, onboarding, empty and error states.
+- **Components** lists the 15 primitives, each with an accessibility panel.
+
+## Make it yours
+
+Every component takes `className`, `style` and a `ref`. Theme with tokens:
+
+```tsx
+<ThemeProvider tokens={{ accent: '#7a3b2e' }}>
+  <App />
+</ThemeProvider>
+```

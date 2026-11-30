@@ -1,0 +1,291 @@
+@import '../tokens/tokens.css';
+
+/* Maps Shoji tokens onto Carbon's CSS custom properties, so every Carbon component is re-themed without Sass. */
+[data-shoji-theme] {
+  --cds-background: var(--shoji-bg);
+  --cds-background-hover: var(--shoji-accentSoft);
+  --cds-layer: var(--shoji-surface);
+  --cds-layer-01: var(--shoji-surface);
+  --cds-layer-02: var(--shoji-surface);
+  --cds-layer-hover: var(--shoji-accentSoft);
+  --cds-layer-hover-01: var(--shoji-accentSoft);
+  --cds-layer-selected: var(--shoji-accentSoft);
+  --cds-layer-selected-01: var(--shoji-accentSoft);
+  --cds-layer-accent: var(--shoji-accentSoft);
+  --cds-layer-accent-01: var(--shoji-accentSoft);
+  --cds-field: var(--shoji-surface);
+  --cds-field-01: var(--shoji-surface);
+  --cds-field-02: var(--shoji-surface);
+  --cds-field-hover: var(--shoji-accentSoft);
+  --cds-field-hover-01: var(--shoji-accentSoft);
+  --cds-text-primary: var(--shoji-ink);
+  --cds-text-secondary: var(--shoji-muted);
+  --cds-text-helper: var(--shoji-muted);
+  --cds-text-placeholder: var(--shoji-muted);
+  --cds-text-error: var(--shoji-danger);
+  --cds-text-on-color: var(--shoji-onAccent);
+  --cds-border-subtle: var(--shoji-border);
+  --cds-border-subtle-00: var(--shoji-border);
+  --cds-border-subtle-01: var(--shoji-border);
+  --cds-border-subtle-02: var(--shoji-border);
+  --cds-border-subtle-selected: var(--shoji-border);
+  --cds-border-strong: var(--shoji-muted);
+  --cds-border-strong-01: var(--shoji-muted);
+  --cds-border-interactive: var(--shoji-accent);
+  --cds-interactive: var(--shoji-accent);
+  --cds-focus: var(--shoji-accent);
+  --cds-link-primary: var(--shoji-accent);
+  --cds-link-primary-hover: var(--shoji-accentHover);
+  --cds-icon-primary: var(--shoji-ink);
+  --cds-icon-secondary: var(--shoji-muted);
+  --cds-icon-on-color: var(--shoji-onAccent);
+  --cds-support-error: var(--shoji-danger);
+  --cds-support-success: var(--shoji-success);
+  --cds-button-primary: var(--shoji-accent);
+  --cds-button-primary-hover: var(--shoji-accentHover);
+  --cds-button-primary-active: var(--shoji-accentHover);
+  --cds-button-secondary: var(--shoji-ink);
+  --cds-button-tertiary: var(--shoji-accent);
+  --cds-button-danger-primary: var(--shoji-danger);
+  --cds-toggle-off: var(--shoji-muted);
+  --cds-highlight: var(--shoji-accentSoft);
+  --cds-overlay: rgb(0 0 0 / 0.4);
+  --shoji-font-sans: 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shoji-font-serif: 'Noto Serif JP', 'Hiragino Mincho ProN', Georgia, serif;
+  --shoji-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color: var(--shoji-ink);
+  font-family: var(--shoji-font-sans);
+}
+
+.shoji-root {
+  background: var(--shoji-bg);
+  min-height: 100vh;
+  color: var(--shoji-ink);
+  letter-spacing: 0.01em;
+}
+
+.shoji-root h1, .shoji-root h2, .shoji-root h3 {
+  font-family: var(--shoji-font-serif);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Carbon is square and dense: soften radius, keep hairline borders, drop shadows. */
+.shoji-root .cds--btn,
+.shoji-root .cds--text-input,
+.shoji-root .cds--select-input,
+.shoji-root .cds--text-area,
+.shoji-root .cds--dropdown,
+.shoji-root .cds--tag,
+.shoji-root .cds--modal-container,
+.shoji-root .cds--toast-notification { border-radius: var(--shoji-radius); }
+.shoji-root .cds--modal-container, .shoji-root .cds--toast-notification { box-shadow: none; border: 1px solid var(--shoji-border); }
+
+/* Quiet CTA: a thin underline draws in on hover/focus; colour eases slowly. */
+.shoji-button.cds--btn { position: relative; transition: background-color 400ms var(--shoji-ease), color 400ms var(--shoji-ease); }
+.shoji-button.cds--btn--primary { background-image: linear-gradient(var(--shoji-onAccent), var(--shoji-onAccent)); background-repeat: no-repeat; background-position: 1rem calc(100% - 0.5rem); background-size: 0% 1px; transition: background-size 600ms var(--shoji-ease), background-color 400ms var(--shoji-ease); }
+.shoji-button.cds--btn--primary:hover:not(:disabled),
+.shoji-button.cds--btn--primary:focus-visible { background-size: calc(100% - 2rem) 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shoji-button.cds--btn, .shoji-button.cds--btn--primary { transition: none; }
+  .shoji-shell *, .shoji-root * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Forms */
+.shoji-form { display: grid; gap: 1.5rem; width: 100%; }
+.shoji-field { display: grid; gap: 0.25rem; }
+.shoji-field-error { color: var(--shoji-danger); font-size: 0.75rem; }
+.shoji-form-status { font-size: 0.875rem; min-height: 1.25rem; }
+.shoji-form-status[data-status='success'] { color: var(--shoji-success); }
+.shoji-form-status[data-status='error'] { color: var(--shoji-danger); }
+
+/* Avatar */
+.shoji-avatar { display: inline-grid; place-items: center; border-radius: 50%; background: var(--shoji-accentSoft); color: var(--shoji-accent); border: 1px solid var(--shoji-border); font-size: 0.75rem; font-weight: 500; overflow: hidden; flex: none; }
+.shoji-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Shell */
+.shoji-shell { display: grid; grid-template-rows: auto 1fr auto; min-height: 100vh; }
+.shoji-shell__skip { position: absolute; left: -999px; top: 0; background: var(--shoji-surface); padding: 0.5rem 1rem; z-index: 10; }
+.shoji-shell__skip:focus { left: 0; }
+.shoji-shell__header { display: flex; align-items: center; gap: 1rem; padding: 0 1.5rem; height: 3.5rem; border-bottom: 1px solid var(--shoji-border); background: var(--shoji-surface); }
+.shoji-shell__brand { font-family: var(--shoji-font-serif); font-size: 1.125rem; letter-spacing: 0.08em; margin-right: auto; }
+.shoji-shell__menu { display: none; }
+.shoji-shell__body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
+.shoji-shell__nav { border-right: 1px solid var(--shoji-border); padding: 1.5rem 0; background: var(--shoji-surface); }
+.shoji-shell__nav ul { list-style: none; margin: 0; padding: 0; }
+.shoji-shell__nav a { display: block; padding: 0.625rem 1.5rem; color: var(--shoji-muted); text-decoration: none; font-size: 0.875rem; border-left: 2px solid transparent; transition: color 300ms var(--shoji-ease), background-color 300ms var(--shoji-ease); }
+.shoji-shell__nav a:hover { color: var(--shoji-ink); background: var(--shoji-accentSoft); }
+.shoji-shell__nav a[aria-current='page'] { color: var(--shoji-ink); border-left-color: var(--shoji-accent); background: var(--shoji-accentSoft); }
+.shoji-shell__nav a:focus-visible, .shoji-shell__menu:focus-visible { outline: 2px solid var(--shoji-accent); outline-offset: -2px; }
+.shoji-shell__main { padding: clamp(1.5rem, 4vw, 3rem); min-width: 0; }
+.shoji-shell__footer { border-top: 1px solid var(--shoji-border); padding: 1rem 1.5rem; font-size: 0.75rem; color: var(--shoji-muted); background: var(--shoji-surface); }
+@media (max-width: 800px) {
+  .shoji-shell__menu { display: inline-flex; background: none; border: 1px solid var(--shoji-border); color: var(--shoji-ink); padding: 0.375rem 0.75rem; border-radius: var(--shoji-radius); font: inherit; cursor: pointer; }
+  .shoji-shell__body { grid-template-columns: minmax(0, 1fr); }
+  .shoji-shell__nav { display: none; border-right: 0; border-bottom: 1px solid var(--shoji-border); padding: 0.5rem 0; }
+  .shoji-shell__nav[data-open='true'] { display: block; }
+}
+
+/* Templates */
+.shoji-page { max-width: 64rem; margin: 0 auto; display: grid; gap: 2rem; }
+.shoji-page__title { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0; }
+.shoji-page__lede { color: var(--shoji-muted); margin: 0.25rem 0 0; }
+.shoji-card { background: var(--shoji-surface); border: 1px solid var(--shoji-border); border-radius: var(--shoji-radius); padding: clamp(1.25rem, 3vw, 2rem); }
+.shoji-auth { min-height: 70vh; display: grid; place-items: center; }
+.shoji-auth .shoji-card { width: min(100%, 26rem); display: grid; gap: 1.5rem; }
+.shoji-auth h1 { margin: 0; font-size: 1.5rem; }
+.shoji-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
+.shoji-stat dt { color: var(--shoji-muted); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.shoji-stat dd { margin: 0.25rem 0 0; font-family: var(--shoji-font-serif); font-size: 2rem; }
+.shoji-stat small { color: var(--shoji-muted); }
+.shoji-list { list-style: none; margin: 0; padding: 0; }
+.shoji-list li { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--shoji-border); }
+.shoji-list li:first-child { border-top: 0; }
+.shoji-list__meta { margin-left: auto; color: var(--shoji-muted); font-size: 0.75rem; }
+.shoji-center { min-height: 50vh; display: grid; place-content: center; justify-items: center; gap: 1rem; text-align: center; }
+.shoji-center h1 { margin: 0; }
+.shoji-center p { margin: 0; color: var(--shoji-muted); max-width: 28rem; }
+.shoji-center__mark { font-family: var(--shoji-font-serif); font-size: 4rem; color: var(--shoji-border); line-height: 1; }
+.shoji-steps { display: flex; gap: 1.5rem; list-style: none; margin: 0 0 1.5rem; padding: 0; flex-wrap: wrap; }
+.shoji-steps li { color: var(--shoji-muted); font-size: 0.875rem; padding-bottom: 0.375rem; border-bottom: 1px solid transparent; }
+.shoji-steps li[aria-current='step'] { color: var(--shoji-ink); border-bottom-color: var(--shoji-accent); }
+.shoji-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.shoji-review { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; margin: 0; }
+.shoji-review dt { color: var(--shoji-muted); }
+.shoji-review dd { margin: 0; overflow-wrap: anywhere; }
+
+
+/* Sticky shell */
+.shoji-shell__header { position: sticky; top: 0; z-index: 20; }
+.shoji-shell__nav { position: sticky; top: 3.5rem; align-self: start; height: calc(100vh - 3.5rem); overflow-y: auto; }
+@media (max-width: 800px) { .shoji-shell__nav { position: static; height: auto; } }
+.shoji-header-actions { display: flex; align-items: center; gap: 0.25rem; }
+.shoji-header-link { color: var(--shoji-muted); font-size: 0.875rem; text-decoration: none; padding: 0.5rem 0.75rem; border-radius: var(--shoji-radius); transition: color 300ms var(--shoji-ease); }
+.shoji-header-link:hover { color: var(--shoji-ink); }
+.shoji-header-link:focus-visible { outline: 2px solid var(--shoji-accent); }
+.shoji-brand-link { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer; }
+.shoji-brand-link:focus-visible { outline: 2px solid var(--shoji-accent); outline-offset: 4px; }
+
+/* Home (demo) */
+.shoji-home { max-width: 72rem; margin: 0 auto; display: grid; gap: clamp(4.5rem, 10vw, 7rem); }
+.shoji-home section[id] { scroll-margin-top: 5rem; }
+.shoji-kicker { color: var(--shoji-accent); letter-spacing: 0.2em; text-transform: uppercase; margin: 0; font-size: 0.75rem; }
+
+.shoji-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; min-height: min(70vh, 34rem); }
+.shoji-hero__copy { display: grid; gap: 1.5rem; align-content: center; min-width: 0; }
+.shoji-hero h1 { font-size: clamp(2.25rem, 4.6vw, 3.25rem); line-height: 1.15; margin: 0; }
+.shoji-hero__lede { color: var(--shoji-muted); font-size: 1.125rem; line-height: 1.7; margin: 0; max-width: 30rem; }
+.shoji-hero__proof { display: grid; gap: 0.75rem; min-width: 0; }
+.shoji-hero__proof .shoji-code pre { font-size: 0.875rem; max-height: none; }
+.shoji-hero__compare { margin: 0; color: var(--shoji-muted); font-size: 0.9375rem; }
+.shoji-hero__compare strong { color: var(--shoji-ink); font-weight: 500; }
+.shoji-linkbutton { background: none; border: 0; padding: 0; font: inherit; color: var(--shoji-accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.shoji-linkbutton:focus-visible { outline: 2px solid var(--shoji-accent); outline-offset: 2px; }
+@media (max-width: 960px) { .shoji-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; } }
+
+.shoji-section { display: grid; gap: 1.5rem; min-width: 0; }
+.shoji-section > h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 1.875rem); }
+.shoji-section__lede { color: var(--shoji-muted); margin: 0; max-width: 40rem; line-height: 1.7; }
+.shoji-fine { color: var(--shoji-muted); font-size: 0.875rem; margin: 0; }
+.shoji-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; align-items: start; }
+.shoji-stack { display: grid; gap: 1rem; min-width: 0; }
+
+.shoji-presets { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.shoji-preset { display: inline-flex; align-items: center; gap: 0.5rem; background: none; color: inherit; font: inherit; font-size: 0.875rem; padding: 0.375rem 0.75rem; border: 1px solid var(--shoji-border); border-radius: var(--shoji-radius); cursor: pointer; transition: border-color 300ms var(--shoji-ease), background-color 300ms var(--shoji-ease); }
+.shoji-preset:hover { background: var(--shoji-accentSoft); }
+.shoji-preset[aria-pressed='true'] { border-color: var(--shoji-accent); background: var(--shoji-accentSoft); }
+.shoji-preset:focus-visible { outline: 2px solid var(--shoji-accent); outline-offset: 2px; }
+.shoji-preset__dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; display: inline-block; }
+
+.shoji-included { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; color: var(--shoji-muted); font-size: 0.875rem; }
+.shoji-included li { display: flex; gap: 0.5rem; }
+.shoji-included li::before { content: '✓'; content: '✓' / ''; color: var(--shoji-success); }
+
+.shoji-templates { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+.shoji-template-card { display: grid; gap: 1rem; align-content: space-between; }
+.shoji-template-card h3 { margin: 0.75rem 0 0.25rem; font-size: 1.125rem; }
+.shoji-template-card p { margin: 0; color: var(--shoji-muted); line-height: 1.6; font-size: 0.875rem; }
+
+.shoji-code { margin: 0; background: var(--shoji-surface); border: 1px solid var(--shoji-border); border-radius: var(--shoji-radius); min-width: 0; }
+.shoji-code pre { margin: 0; padding: 1rem; overflow-x: auto; max-height: 24rem; font-size: 0.8125rem; line-height: 1.6; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.shoji-code pre:focus-visible { outline: 2px solid var(--shoji-accent); outline-offset: -2px; }
+.shoji-code__bar { display: flex; justify-content: space-between; align-items: center; padding: 0.25rem 0.5rem 0.25rem 1rem; border-bottom: 1px solid var(--shoji-border); color: var(--shoji-muted); font-size: 0.75rem; }
+.shoji-code__copy { background: none; border: 0; color: var(--shoji-accent); font: inherit; font-size: 0.75rem; cursor: pointer; padding: 0.375rem 0.5rem; border-radius: var(--shoji-radius); flex: none; }
+.shoji-code__copy:focus-visible { outline: 2px solid var(--shoji-accent); }
+.shoji-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Buttons: drop Carbon's reserved icon padding */
+.shoji-button.cds--btn:not(.cds--btn--icon-only) { padding-inline-end: 1rem; }
+
+/* Why we built it */
+.shoji-why__lead { font-family: var(--shoji-font-serif); font-size: clamp(1.25rem, 2.4vw, 1.625rem); line-height: 1.6; margin: 0; max-width: 46rem; }
+.shoji-why__points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem; }
+.shoji-why__points > div { border-top: 1px solid var(--shoji-border); padding-top: 1rem; }
+.shoji-why__points h3 { margin: 0 0 0.5rem; font-size: 1.0625rem; font-weight: 500; }
+.shoji-why__points p { margin: 0; color: var(--shoji-muted); line-height: 1.7; font-size: 0.9375rem; }
+
+/* Footer */
+.shoji-footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+.shoji-footer-links { display: flex; gap: 1rem; }
+.shoji-footer-links a { color: var(--shoji-accent); }
+
+/* Mobile */
+@media (max-width: 800px) {
+  .shoji-shell__header { padding: 0 1rem; gap: 0.5rem; }
+  .shoji-shell__brand { font-size: 1rem; letter-spacing: 0.04em; min-width: 0; white-space: nowrap; }
+  .shoji-shell__menu { min-height: 2.5rem; }
+  .shoji-header-link { display: none; }
+  .shoji-shell__nav { position: fixed; top: 3.5rem; left: 0; right: 0; height: auto; max-height: calc(100vh - 3.5rem); max-height: calc(100dvh - 3.5rem); overflow-y: auto; z-index: 15; border-bottom: 1px solid var(--shoji-border); }
+  .shoji-shell__nav a { padding: 0.875rem 1.5rem; }
+  .shoji-shell__main { padding: 1.5rem 1rem 3rem; }
+  .shoji-shell__footer { padding: 1rem; }
+  .shoji-home { gap: 4rem; }
+  .shoji-hero { gap: 2rem; }
+  .shoji-hero h1 { font-size: 2rem; }
+  .shoji-hero__lede { font-size: 1rem; }
+  .shoji-actions > .cds--btn { flex: 1 1 9rem; max-width: none; }
+  .shoji-code pre { font-size: 0.75rem; padding: 0.75rem; }
+  .shoji-hero__proof .shoji-code pre { font-size: 0.75rem; }
+  .shoji-card { padding: 1.25rem; }
+  .shoji-why__lead { font-size: 1.125rem; }
+}
+
+
+/* Polish: fields read as fields, with calmer labels */
+[data-shoji-theme] { --cds-field: var(--shoji-bg); --cds-field-01: var(--shoji-bg); --cds-field-02: var(--shoji-bg); }
+.shoji-root .cds--label { margin-block-end: 0.375rem; }
+
+/* Polish: muted tags built from tokens, no pastel chips */
+.shoji-root .shoji-tag.cds--tag { border-radius: var(--shoji-radius); font-weight: 400; box-shadow: none; }
+.shoji-root .shoji-tag.cds--tag--gray { background: var(--shoji-border); color: var(--shoji-ink); }
+.shoji-root .shoji-tag.cds--tag--blue { background: var(--shoji-accentSoft); color: var(--shoji-accent); }
+.shoji-root .shoji-tag.cds--tag--green { background: var(--shoji-successSoft); color: var(--shoji-success); }
+.shoji-root .shoji-tag.cds--tag--red { background: var(--shoji-dangerSoft); color: var(--shoji-danger); }
+.shoji-root .shoji-tag.cds--tag--outline { background: transparent; color: var(--shoji-muted); box-shadow: none; border: 1px solid var(--shoji-border); }
+
+/* Polish: tabs, stat cards, focus */
+.shoji-root .cds--tabs { box-shadow: inset 0 -1px 0 var(--shoji-border); }
+.shoji-stats { gap: 1.25rem; }
+.shoji-stat { display: grid; gap: 0.5rem; align-content: start; }
+.shoji-stat dd { margin: 0; line-height: 1.1; }
+.shoji-stat small { display: block; margin-top: 0.25rem; }
+.shoji-template-card:focus-within { border-color: var(--shoji-accent); }
+.shoji-root a:focus-visible { outline: 2px solid var(--shoji-accent); outline-offset: 2px; }
+.shoji-shell__main:focus { outline: none; }
+
+/* Credit */
+.shoji-footer-links .shoji-credit { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--shoji-muted); text-decoration: none; transition: color 300ms var(--shoji-ease); }
+.shoji-footer-links .shoji-credit:hover { color: var(--shoji-ink); }
+.shoji-hanko { width: 1.25rem; height: 1.25rem; flex: none; }
+.shoji-hanko rect { fill: var(--shoji-accent); }
+.shoji-hanko text { fill: var(--shoji-onAccent); font-family: var(--shoji-font-serif); font-size: 14px; }
+
+
+/* Stat cards: value and note live inside the dd */
+.shoji-stat dd { margin: 0; font-family: var(--shoji-font-sans); font-size: 1rem; line-height: 1.5; }
+.shoji-stat__value { display: block; font-family: var(--shoji-font-serif); font-size: 2rem; line-height: 1.1; }
+.shoji-stat small { display: block; margin-top: 0.5rem; font-size: 0.875rem; }
+
+/* Error page code label */
+.shoji-center__code { letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.8125rem; }

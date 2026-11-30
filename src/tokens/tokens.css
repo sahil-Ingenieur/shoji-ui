@@ -1,0 +1,32 @@
+[data-shoji-theme="washi"] {
+  --shoji-bg: #faf9f7;
+  --shoji-surface: #ffffff;
+  --shoji-ink: #1c1c1c;
+  --shoji-muted: #5f5f5f;
+  --shoji-border: #e5e2dd;
+  --shoji-accent: #4a5d7e;
+  --shoji-accentHover: #3b4b68;
+  --shoji-accentSoft: #eef1f6;
+  --shoji-onAccent: #ffffff;
+  --shoji-danger: #b3403a;
+  --shoji-success: #3d6b4f;
+  --shoji-radius: 2px;
+  --shoji-successSoft: #e8f0ea;
+  --shoji-dangerSoft: #f6e7e5;
+}
+[data-shoji-theme="sumi"] {
+  --shoji-bg: #161616;
+  --shoji-surface: #1f1f1f;
+  --shoji-ink: #f4f4f4;
+  --shoji-muted: #a8a8a8;
+  --shoji-border: #333333;
+  --shoji-accent: #8fa8c8;
+  --shoji-accentHover: #a7bcd8;
+  --shoji-accentSoft: #232b36;
+  --shoji-onAccent: #161616;
+  --shoji-danger: #e0665f;
+  --shoji-success: #6fae83;
+  --shoji-radius: 2px;
+  --shoji-successSoft: #1f2a23;
+  --shoji-dangerSoft: #2d1f1e;
+}

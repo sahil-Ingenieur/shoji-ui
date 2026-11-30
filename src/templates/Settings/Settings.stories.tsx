@@ -1,0 +1,14 @@
+import type { Meta, StoryObj } from '@storybook/react'
+import { Settings } from './Settings'
+import { AppShell } from '../../shells'
+
+const meta = {
+  title: 'Templates/Settings',
+  component: Settings,
+  parameters: { layout: 'fullscreen' },
+  decorators: [(Story) => <AppShell brand="Shoji" navItems={[{ id: 'home', label: 'Home' }]} activeId="home"><Story /></AppShell>],
+} satisfies Meta<typeof Settings>
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {}
