@@ -30,7 +30,7 @@ jobs:
         with:
           path: dist-demo
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Check the deployed Storybook answers
         run: |
           curl --fail --silent --show-error --location --retry 6 --retry-delay 10 --retry-all-errors \
