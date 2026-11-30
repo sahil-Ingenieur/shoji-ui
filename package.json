@@ -28,6 +28,7 @@
   "version": "0.1.0",
   "description": "Shoji: a quiet, Japanese-inspired design system on Carbon, with schema-driven forms, shells and templates.",
   "license": "MIT",
+  "engines": { "node": ">=22.12" },
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -92,20 +93,20 @@
     "@fontsource/noto-serif-jp": "^5.0.0",
     "@playwright/test": "^1.46.0",
     "@storybook/addon-a11y": "10.6.9",
+    "@storybook/addon-docs": "10.6.9",
     "@storybook/react-vite": "10.6.9",
     "@testing-library/jest-dom": "^6.4.8",
     "@testing-library/react": "^16.0.0",
     "@testing-library/user-event": "^14.5.2",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
-    "@vitejs/plugin-react": "^4.3.1",
+    "@vitejs/plugin-react": "^5.2.0",
     "jsdom": "^24.1.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "storybook": "10.6.9",
     "typescript": "^5.5.4",
-    "vite": "^5.4.0",
-    "vitest": "^2.0.5",
-    "@storybook/addon-docs": "10.6.9"
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
   }
 }
