@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Input } from './Input'
 
 const meta = { title: 'Components/Input', component: Input, tags: ['autodocs'], args: { label: 'Email', placeholder: 'you@example.com' } } satisfies Meta<typeof Input>

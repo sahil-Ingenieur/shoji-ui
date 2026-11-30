@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Switch } from './Switch'
 
 const meta = { title: 'Components/Switch', component: Switch, tags: ['autodocs'], args: { label: 'Email digest' } } satisfies Meta<typeof Switch>

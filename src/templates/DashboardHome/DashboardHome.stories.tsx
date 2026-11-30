@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { DashboardHome } from './DashboardHome'
 import { AppShell } from '../../shells'
 

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Tag } from './Tag'
 
 const meta = { title: 'Components/Tag', component: Tag, tags: ['autodocs'], args: { children: 'Shipped', tone: 'success' } } satisfies Meta<typeof Tag>

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Radio } from './Radio'
 
 const meta = { title: 'Components/Radio', component: Radio, tags: ['autodocs'], args: { legend: 'Plan', name: 'plan', options: [{ label: 'Studio', value: 'studio' }, { label: 'Team', value: 'team' }] } } satisfies Meta<typeof Radio>

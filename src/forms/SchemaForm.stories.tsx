@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { z } from 'zod'
 import { Form, SubmitButton } from './Form'
 import { FormField } from './FormField'

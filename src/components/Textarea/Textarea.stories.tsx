@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Textarea } from './Textarea'
 
 const meta = { title: 'Components/Textarea', component: Textarea, tags: ['autodocs'], args: { label: 'Notes' } } satisfies Meta<typeof Textarea>

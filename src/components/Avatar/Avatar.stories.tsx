@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar } from './Avatar'
 
 const meta = { title: 'Components/Avatar', component: Avatar, tags: ['autodocs'], args: { name: 'Aiko Tanaka' } } satisfies Meta<typeof Avatar>
