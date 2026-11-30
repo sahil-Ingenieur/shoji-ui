@@ -8,7 +8,7 @@ const schema = z.object({
   company: z.string().trim().min(2, 'Company name is required'),
   email: z.string().min(1, 'Work email is required').email('Enter a valid email address'),
   plan: z.string().min(1, 'Choose a plan'),
-  seats: z.coerce.number({ invalid_type_error: 'Enter a number' }).int('Whole seats only').min(1, 'At least 1 seat').max(500, 'Contact us above 500'),
+  seats: z.coerce.number({ error: 'Enter a number' }).int('Whole seats only').min(1, 'At least 1 seat').max(500, 'Contact us above 500'),
   updates: z.boolean(),
 })
 export type OnboardingValues = z.infer<typeof schema>

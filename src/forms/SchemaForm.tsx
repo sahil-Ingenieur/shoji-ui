@@ -1,15 +1,14 @@
 import type { DefaultValues } from 'react-hook-form'
-import type { z } from 'zod'
 import { Form, SubmitButton } from './Form'
 import { FormField } from './FormField'
 import { useShojiForm } from './useShojiForm'
-import type { AnySchema, FieldMeta } from './types'
+import type { AnySchema, FieldMeta, FormValues } from './types'
 
 export interface SchemaFormProps<S extends AnySchema> {
   schema: S
   fields: FieldMeta[]
-  onSubmit: (values: z.infer<S>) => void | Promise<void>
-  defaultValues?: DefaultValues<z.infer<S>>
+  onSubmit: (values: FormValues<S>) => void | Promise<void>
+  defaultValues?: DefaultValues<FormValues<S>>
   submitLabel?: string
   successMessage?: string
   resetOnSuccess?: boolean

@@ -1,11 +1,30 @@
 {
   "name": "@ingenieur/shoji-ui",
-  "author": { "name": "Ingenieur", "url": "https://github.com/sahil-Ingenieur" },
+  "author": {
+    "name": "Ingenieur",
+    "url": "https://github.com/sahil-Ingenieur"
+  },
   "homepage": "https://github.com/sahil-Ingenieur/shoji#readme",
-  "repository": { "type": "git", "url": "git+https://github.com/sahil-Ingenieur/shoji.git" },
-  "bugs": { "url": "https://github.com/sahil-Ingenieur/shoji/issues" },
-  "keywords": ["design-system", "react", "carbon", "forms", "zod", "react-hook-form", "typescript", "storybook"],
-  "publishConfig": { "access": "public" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sahil-Ingenieur/shoji.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sahil-Ingenieur/shoji/issues"
+  },
+  "keywords": [
+    "design-system",
+    "react",
+    "carbon",
+    "forms",
+    "zod",
+    "react-hook-form",
+    "typescript",
+    "storybook"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "version": "0.1.0",
   "description": "Shoji: a quiet, Japanese-inspired design system on Carbon, with schema-driven forms, shells and templates.",
   "license": "MIT",
@@ -54,18 +73,19 @@
     "tokens": "node scripts/build-tokens.mjs"
   },
   "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18",
     "@carbon/react": ">=1.70.0",
-    "@carbon/styles": ">=1.70.0"
+    "@carbon/styles": ">=1.70.0",
+    "react": ">=18",
+    "react-dom": ">=18"
   },
   "dependencies": {
-    "@hookform/resolvers": "^3.9.0",
+    "@hookform/resolvers": "^7.0.10",
     "classnames": "^2.5.1",
-    "react-hook-form": "^7.52.0",
-    "zod": "^3.23.8"
+    "react-hook-form": "^7.92.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
     "@carbon/react": "^1.70.0",
     "@carbon/styles": "^1.70.0",
     "@fontsource/noto-sans-jp": "^5.0.0",
@@ -87,7 +107,6 @@
     "storybook": "^8.2.0",
     "typescript": "^5.5.4",
     "vite": "^5.4.0",
-    "vitest": "^2.0.5",
-     "@axe-core/playwright": "^4.10.0"
+    "vitest": "^2.0.5"
   }
 }
