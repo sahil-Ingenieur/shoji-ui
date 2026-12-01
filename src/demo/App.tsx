@@ -1,21 +1,20 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Button } from '../components'
 import { AppShell } from '../shells'
-import { useTheme } from '../theme'
 import { DashboardHome, EmptyState, ErrorPage, MultiStepForm, Settings, SignIn, SignUp } from '../templates'
-import { Credit } from './Credit'
 import { Gallery } from './Gallery'
 import { Home } from './Home'
 import { githubUrl, storybookUrl } from './links'
 import { navItems, type PageId } from './pages'
+import { SiteFooter } from './SiteFooter'
+import { SiteHeader } from './SiteHeader'
+import { ThemeToggle } from './ThemeToggle'
 
 export function App() {
   const [page, setPage] = useState<PageId>('home')
   const previousPage = useRef<PageId>(page)
-  const { theme, toggleTheme } = useTheme()
 
   useEffect(() => {
-    const label = navItems.find((item) => item.id === page)?.label ?? 'Home'
+    const label = navItems.find((item) => item.id === page)?.label ?? 'Overview'
     document.title = page === 'home' ? 'Shoji UI · Describe the form. Ship the page.' : `${label} · Shoji UI`
     if (previousPage.current === page) return
     previousPage.current = page
@@ -27,8 +26,22 @@ export function App() {
     window.scrollTo({ top: 0 })
   }
 
-  const pages: Record<PageId, ReactNode> = {
-    home: <Home onNavigate={go} />,
+  if (page === 'home') {
+    return (
+      <div className="shoji-site">
+        <a className="shoji-shell__skip" href="#site-main">Skip to content</a>
+        <SiteHeader />
+        <main id="site-main" className="shoji-site__main" tabIndex={-1}>
+          <Home onNavigate={go} />
+        </main>
+        <footer className="shoji-site__footer">
+          <SiteFooter />
+        </footer>
+      </div>
+    )
+  }
+
+  const pages: Record<Exclude<PageId, 'home'>, ReactNode> = {
     dashboard: <DashboardHome />,
     signin: <SignIn />,
     signup: <SignUp />,
@@ -57,21 +70,10 @@ export function App() {
           {githubUrl && (
             <a className="shoji-header-link" href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
           )}
-          <Button variant="ghost" size="sm" onClick={toggleTheme} aria-label={`Switch to ${theme === 'washi' ? 'dark' : 'light'} theme`}>
-            {theme === 'washi' ? 'Sumi' : 'Washi'}
-          </Button>
+          <ThemeToggle />
         </div>
       }
-      footer={
-        <div className="shoji-footer-row">
-          <span>障子 Shoji · MIT licensed</span>
-          <span className="shoji-footer-links">
-            <Credit />
-            {/* {storybookUrl && <a href={storybookUrl} target="_blank" rel="noopener noreferrer">Storybook</a>} */}
-            {githubUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>}
-          </span>
-        </div>
-      }
+      footer={<SiteFooter />}
     >
       {pages[page]}
     </AppShell>
