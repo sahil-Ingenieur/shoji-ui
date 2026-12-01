@@ -46,10 +46,31 @@ describe('Home', () => {
     expect(onNavigate).toHaveBeenCalledWith('signin')
   })
 
+  it('opens the component gallery', async () => {
+    const { onNavigate } = setup()
+    expect(screen.getAllByRole('listitem').length).toBeGreaterThan(15)
+    await userEvent.click(screen.getByRole('button', { name: 'Open the component gallery' }))
+    expect(onNavigate).toHaveBeenCalledWith('components')
+  })
+
   it('lets visitors pick an accent', async () => {
     setup()
     const vermilion = screen.getByRole('button', { name: 'Vermilion' })
     await userEvent.click(vermilion)
     expect(vermilion).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('lets visitors switch between light and dark', async () => {
+    setup()
+    const dark = screen.getByRole('button', { name: 'Sumi · dark' })
+    expect(screen.getByRole('button', { name: 'Washi · light' })).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(dark)
+    expect(dark).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('says the package is coming soon instead of showing an install command', () => {
+    setup()
+    expect(screen.getByText('Coming soon to npm')).toBeInTheDocument()
+    expect(screen.queryByText(/npm install/)).not.toBeInTheDocument()
   })
 })

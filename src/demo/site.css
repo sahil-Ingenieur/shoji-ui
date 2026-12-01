@@ -1,0 +1,79 @@
+/*
+  Demo-site styles. Loaded after shoji.css and only by the demo entry (main.tsx),
+  so nothing here ships in the library stylesheet.
+*/
+
+/* Landing layout: header and footer only, no sidebar. Padding sits on the outer
+   element so the 72rem content box lines up with the page below it. */
+.shoji-site { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
+.shoji-site__header { position: sticky; top: 0; z-index: 20; padding: 0 clamp(1rem, 4vw, 2rem); background: var(--shoji-bg); border-bottom: 1px solid var(--shoji-border); }
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .shoji-site__header { background: color-mix(in srgb, var(--shoji-bg) 86%, transparent); backdrop-filter: blur(8px); }
+}
+.shoji-site__bar { max-width: 72rem; margin: 0 auto; height: 3.5rem; display: flex; align-items: center; gap: 0.5rem; }
+.shoji-site__brand { margin-right: auto; font-family: var(--shoji-font-serif); font-size: 1.125rem; letter-spacing: 0.08em; white-space: nowrap; }
+.shoji-site__nav { display: flex; align-items: center; gap: 0.25rem; }
+.shoji-site__anchor { background: none; border: 0; margin: 0; font: inherit; font-size: 0.875rem; color: var(--shoji-muted); padding: 0.5rem 0.75rem; border-radius: var(--shoji-radius); cursor: pointer; transition: color 300ms var(--shoji-ease); }
+.shoji-site__anchor:hover { color: var(--shoji-ink); }
+.shoji-site__anchor:focus-visible { outline: 2px solid var(--shoji-accent); }
+.shoji-site__main { padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1rem, 4vw, 2rem) clamp(5rem, 12vw, 9rem); min-width: 0; }
+.shoji-site__main:focus { outline: none; }
+.shoji-site__footer { border-top: 1px solid var(--shoji-border); padding: 1.25rem clamp(1rem, 4vw, 2rem); font-size: 0.75rem; color: var(--shoji-muted); }
+.shoji-site__footer .shoji-footer-row { max-width: 72rem; margin: 0 auto; }
+.shoji-footer-row a:not(.shoji-credit) { color: var(--shoji-muted); text-underline-offset: 3px; }
+.shoji-footer-row a:not(.shoji-credit):hover { color: var(--shoji-ink); }
+.shoji-footer-row a:focus-visible { outline: 2px solid var(--shoji-accent); outline-offset: 2px; }
+
+/* More air between sections, a lighter hero */
+.shoji-home { gap: clamp(6rem, 14vw, 10rem); }
+.shoji-hero h1 { font-size: clamp(2.25rem, 4.4vw, 3.25rem); line-height: 1.12; letter-spacing: 0.01em; }
+.shoji-hero__lede { max-width: 28rem; }
+.shoji-section { gap: 1.75rem; }
+.shoji-section > h2 { font-size: clamp(1.625rem, 3vw, 2.125rem); letter-spacing: 0.01em; }
+.shoji-section__lede { max-width: 36rem; }
+@media (min-width: 961px) {
+    .shoji-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-height: min(78vh, 40rem); }
+  .shoji-hero__proof .shoji-code pre { font-size: 0.8125rem; }
+}
+
+/* Softer surfaces: hairlines and a trace of shadow in the light theme only */
+.shoji-card, .shoji-code { box-shadow: 0 18px 36px -30px rgb(34 38 43 / 0.22); }
+[data-shoji-theme='sumi'] .shoji-card, [data-shoji-theme='sumi'] .shoji-code { box-shadow: none; }
+
+/* Two APIs section */
+.shoji-two-up { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1.5rem; }
+.shoji-note { margin: 0; color: var(--shoji-muted); font-size: 0.875rem; }
+
+/* Template cards with wireframe previews */
+.shoji-template-card { padding: 1rem 1rem 1.25rem; }
+.shoji-thumb { display: block; width: 100%; height: auto; background: var(--shoji-bg); border: 1px solid var(--shoji-border); border-radius: var(--shoji-radius); }
+.shoji-thumb__line { fill: var(--shoji-border); }
+.shoji-thumb__box { fill: var(--shoji-surface); stroke: var(--shoji-border); stroke-width: 1; }
+.shoji-thumb__accent { fill: var(--shoji-accent); }
+@supports (fill: color-mix(in srgb, red 50%, transparent)) {
+  .shoji-thumb__line { fill: color-mix(in srgb, var(--shoji-muted) 28%, transparent); }
+}
+
+/* Component chips and the not-yet-on-npm notice */
+.shoji-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.shoji-chip { background: var(--shoji-surface); border: 1px solid var(--shoji-border); border-radius: var(--shoji-radius); color: var(--shoji-muted); font-size: 0.875rem; padding: 0.25rem 0.75rem; }
+.shoji-notice { display: grid; gap: 0.75rem; align-content: start; }
+.shoji-notice h3 { margin: 0; font-size: 1.125rem; }
+.shoji-notice p { margin: 0; color: var(--shoji-muted); line-height: 1.7; }
+.shoji-badge { justify-self: start; background: var(--shoji-accentSoft); color: var(--shoji-accent); border-radius: var(--shoji-radius); font-size: 0.75rem; letter-spacing: 0.06em; padding: 0.25rem 0.625rem; }
+
+@media (max-width: 800px) {
+  .shoji-home { gap: 5rem; }
+  .shoji-hero h1 { font-size: 2rem; }
+  .shoji-site__anchor { display: none; }
+  .shoji-site__header .shoji-header-link { display: inline-flex; padding: 0.5rem; }
+  .shoji-site__brand { font-size: 1rem; letter-spacing: 0.04em; }
+}
+@media (max-width: 420px) {
+  .shoji-site__brand-latin { display: none; }
+}
+
+.shoji-site__nav > :last-child { margin-right: -1rem; }
+#compose .shoji-code pre { max-height: none; }
+#write-less .shoji-split, #compose .shoji-split { align-items: stretch; }
+.shoji-actions { align-items: center; }

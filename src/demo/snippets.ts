@@ -1,7 +1,5 @@
 export const lineCount = (code: string) => code.split('\n').length
 
-
-
 export const withoutShojiCode = `import { useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -61,19 +59,56 @@ function ContactForm({ onSave }) {
   )
 }`
 
+export const configCode = `const schema = z.object({
+  first: z.string().trim().min(1, 'Enter a first name'),
+  last: z.string().trim().min(1, 'Enter a last name'),
+  email: z.string().email('Enter a valid email address'),
+  role: z.string().min(1, 'Choose a role'),
+})
 
+const fields = [
+  { name: 'first', label: 'First name' },
+  { name: 'last', label: 'Last name' },
+  { name: 'email', label: 'Email', type: 'email' },
+  { name: 'role', label: 'Role', type: 'select', options },
+]
 
+<SchemaForm
+  schema={schema}
+  fields={fields}
+  defaultValues={empty}
+  onSubmit={invite}
+/>`
 
+export const composeCode = `// Same schema as the config version
+function InviteForm() {
+  const form = useShojiForm(schema, empty)
+
+  return (
+    <Form form={form} onSubmit={invite}>
+      <div className="two-up">
+        <FormField name="first" label="First name" />
+        <FormField name="last" label="Last name" />
+      </div>
+      <FormField name="email" label="Email" type="email" />
+      <FormField name="role" label="Role" type="select" options={options} />
+      <p>Invites expire after seven days.</p>
+      <SubmitButton>Send invite</SubmitButton>
+    </Form>
+  )
+}`
 
 export const themeSnippet = `<ThemeProvider tokens={{ accent: '#7a3b2e' }}>
   <Button className="my-cta" ref={ref}>Continue</Button>
 </ThemeProvider>`
 
-export const installCommand = 'npm install @ingenieur/shoji-ui @carbon/react @carbon/styles'
-
 export const usageSnippet = `import '@carbon/styles/css/styles.css'
 import '@ingenieur/shoji-ui/styles.css'
-import { ThemeProvider, AppShell, SignIn } from '@ingenieur/shoji-ui'
+import {
+  ThemeProvider,
+  AppShell,
+  SignIn,
+} from '@ingenieur/shoji-ui'
 
 <ThemeProvider>
   <AppShell brand="My app">
