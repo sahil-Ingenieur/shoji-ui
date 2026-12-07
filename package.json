@@ -90,7 +90,7 @@
     "@fontsource/noto-serif-jp": "^5.0.0",
     "@playwright/test": "^1.46.0",
     "@storybook/addon-a11y": "10.6.9",
-    "@storybook/addon-docs": "10.6.9",
+    "@storybook/addon-docs": "11.0.2",
     "@storybook/react-vite": "10.6.9",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.0.0",
